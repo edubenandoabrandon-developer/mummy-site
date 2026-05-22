@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+   .wrapper{
+    width: 80%;
+    position: relative;
+    margin: auto;
+    overflow: hidden;
+   }
+   .container{
+    overflow: hidden;
+   }
+   .tracking{
+    display: flex;
+    gap: 20px;
+   transition: transform 0.8s ease-in-out;
+   }
+   .card{
+    min-width: calc(100%/3);
+    border-radius: 5px;
+    background: blue;
+    text-align: center;
+    padding: 15px;
+    margin-top: 10px;
+    box-sizing: border-box;
+   }
+   .btn{
+    top: 50%;
+    position: absolute;
+    z-index: 10;
+    transform: translateY(-50%);
+   }
+   .card img{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+   }
+   #prev{
+    left: 0;
+   }
+   #next{
+    right: 0;
+   }
+   @media(max-width:768px){
+    .card{
+        min-width: calc(100%/2);
+    }
+   }
+   @media(max-width:448px){
+    .card{
+        min-width: calc(100%/1);
+    }
+   }
+</style>
+<body>
+    <div class="wrapper">
+        <button id="prev" class="btn"><</button>
+        <div class="container">
+            <div class="tracking" id="track">
+                <div class="card">
+                    <img src="nails1.jpg" alt="">
+                    <h2>hello</h2>
+                    <p>we give the best</p>
+                </div>
+                  <div class="card">
+                    <img src="nails2.jpg" alt="">
+                   <h2>hello</h2>
+                    <p>we give the best</p>
+                </div>
+                  <div class="card">
+                    <img src="nails3.webp" alt="">
+                   <h2>hello</h2>
+                    <p>we give the best</p>
+                </div>
+                  <div class="card">
+                    <img src="nails4.jpg" alt="">
+                   <h2>hello</h2>
+                    <p>we give the best</p>
+                </div>
+                  <div class="card">
+                    <img src="low1.webp" alt="">
+                    <h2>hello</h2>
+                    <p>we give the best</p>
+                </div>
+                  <div class="card">
+                    <img src="low2.jpg" alt="">
+                    <h2>hello</h2>
+                    <p>we give the best</p>
+                </div>
+            </div>
+        </div>
+        <button id="next" class="btn">></button>
+    </div>
+    <script>
+        const nextBtn = document.getElementById("next")
+        const prevBtn = document.getElementById("prev")
+        const track = document.getElementById("track")
+        const cards = document.querySelectorAll(".card")
+        let index = 0
+        const visiblecards = 3
+        nextBtn.addEventListener("click",()=>{
+            const cardWidth = document.querySelector(".card").offsetWidth + 20
+            if(index < cards.length - visiblecards){
+                index++
+            }else{
+                index = 0
+            }
+             track.style.transform = `translateX(-${index * cardWidth}px)`;
+        })
+        prevBtn.addEventListener("click",()=>{
+            const cardWidth = document.querySelector(".card").offsetWidth + 20
+            if(index>0){
+                index--
+            }else{
+                index = cards.length-visiblecards
+            }
+             track.style.transform = `translateX(-${index * cardWidth}px)`;
+        })
+    </script>
+</body>
+</html>

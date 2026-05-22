@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+    }
+    .testimonial-wrapper{
+        width: 80%;
+        position: relative;
+        overflow: hidden;
+        margin: auto;
+    }
+    .container{
+        overflow: hidden;
+    }
+    #track{
+        display: flex;
+        transition: transform 0.5s ease;
+        gap: 20px;
+    }
+    .card{
+        min-width: calc(100% /3);
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 10px;
+        text-align: center;
+        background: #fff;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        box-sizing: border-box;
+    }
+    .btn{
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+    }
+    #prev{
+        left: 0;
+    }
+    #next{
+        right: 0;
+    }
+    .nail{
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+  
+
+
+</style>
+<body>
+    <div class="testimonial-wrapper">
+        <button id="prev" class="btn"><</button>
+        <div class="container">
+            <div class="tracks" id="track">
+               
+                 <div class="card">
+                    <img src="nails1.jpg" alt="" class="nail">
+                    <h4>Sarah</h4>
+                    <p>so nice you are the best.</p>
+                </div>
+                 <div class="card">
+                    <img src="nails1.jpg" alt="" class="nail">
+                    <h4>Sarah</h4>
+                    <p>so nice you are the best.</p>
+                </div>
+                 <div class="card">
+                    <img src="nails1.jpg" alt="" class="nail">
+                    <h4>Sarah</h4>
+                    <p>so nice you are the best.</p>
+                </div>
+                 <div class="card">
+                    <img src="nails1.jpg" alt="" class="nail">
+                    <h4>Sarah</h4>
+                    <p>so nice you are the best.</p>
+                </div>
+                 <div class="card">
+                    <img src="nails1.jpg" alt="" class="nail">
+                    <h4>Sarah</h4>
+                    <p>so nice you are the best.</p>
+                </div>
+            </div>
+        </div>
+        <button id="next" class="btn">></button>
+    </div>
+    <script>
+        const nextBtn =document.getElementById("next")
+        const track = document.getElementById("track")
+        const prevBtn = document.getElementById("prev")
+        const cards = document.querySelectorAll(".card")
+        let index = 0
+        const visibleCards = 3
+        nextBtn.addEventListener("click",()=>{
+            const cardsWidth = document.querySelectorAll(".card").offsetWidth + 20
+            if(index < cards.length - visibleCards ){
+                index++
+            }else{
+                index = 0
+            }
+           
+        })
+    </script>
+  
+</body>
+</html>

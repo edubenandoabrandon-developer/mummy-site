@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+  font-family: Arial, sans-serif;
+}
+
+.testimonial-wrapper {
+  position: relative;
+  width: 80%;
+  margin: auto;
+  overflow: hidden;
+}
+
+.testimonial-container {
+  overflow: hidden;
+}
+
+.testimonial-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.card {
+  min-width: calc(100% / 3);
+  box-sizing: border-box;
+  padding: 20px;
+  margin: 10px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* Buttons */
+.btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: gold;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.prev {
+  left: 0;
+}
+
+.next {
+  right: 0;
+}
+</style>
+<body>
+    <div class="testimonial-wrapper">
+  
+  <button class="btn prev" id="prevBtn">⟨</button>
+
+  <div class="testimonial-container">
+    <div class="testimonial-track" id="track">
+
+      <div class="card">
+        <p>"Amazing service! My wig looks perfect."</p>
+        <h4>- Sarah</h4>
+      </div>
+
+      <div class="card">
+        <p>"Best facial massage ever."</p>
+        <h4>- Linda</h4>
+      </div>
+
+      <div class="card">
+        <p>"Very professional and clean salon."</p>
+        <h4>- Grace</h4>
+      </div>
+
+      <div class="card">
+        <p>"I love my nails so much!"</p>
+        <h4>- Anita</h4>
+      </div>
+
+      <div class="card">
+        <p>"Top quality wigs here."</p>
+        <h4>- Rose</h4>
+      </div>
+
+    </div>
+  </div>
+
+  <button class="btn next" id="nextBtn">⟩</button>
+
+</div>
+<script>
+    const track = document.getElementById("track");
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
+
+let index = 0;
+const totalCards = document.querySelectorAll(".card").length;
+const visibleCards = 3;
+
+function updateSlider() {
+  const cardWidth = document.querySelector(".card").offsetWidth + 20;
+  track.style.transform = `translateX(-${index * cardWidth}px)`;
+}
+
+nextBtn.addEventListener("click", () => {
+  if (index < totalCards - visibleCards) {
+    index++;
+  } else {
+    index = 0; // loop
+  }
+  updateSlider();
+});
+
+prevBtn.addEventListener("click", () => {
+  if (index > 0) {
+    index--;
+  } else {
+    index = totalCards - visibleCards;
+  }
+  updateSlider();
+});
+</script>
+</body>
+</html>
