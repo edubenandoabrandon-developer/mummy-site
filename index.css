@@ -465,6 +465,89 @@ transition: 1.5s ease;
 #next{
     right: 0;
 }
+.footer-container{
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 60px 30px;
+}
+.footer-logo{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.footer-logo img{
+    width: 100px;
+}
+.footer-logo h2{
+    font-size: 50px;
+    color: #e85d8f;
+}
+.salon{
+    letter-spacing: 4px;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+.footer-text{
+    max-width: 400px;
+    margin-top: 18px;
+    line-height: 1.6;
+    font-size: 16px;
+}
+.footer-icon {
+    margin-top: 15px;
+    display:flex;
+    align-items: center;
+   justify-content: center;
+    gap: 15px;
+}
+.footer-icon i{
+    font-size: 20px;
+    background: var(--text);
+    padding: 10px;
+    color: white;
+    border-radius: 50%;
+}
+.head{
+    margin-bottom: 15px;
+}
+.footer-link{
+    list-style: none;
+    text-align: center;
+}
+.footer-link li{
+   padding: 8px;
+}
+.footer-link li a{
+    font-size: 18px;
+   text-decoration: none;
+   color: black;
+   transition: 0.5s;
+}
+.footer-link li a:hover{
+    color: var(--text);
+}
+.contact-logo{
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 15px;
+}
+.contact-logo i{
+    font-size: 25px;
+    color: #e85d8f;
+}
+.contact-logo p{
+    font-size: 16px;
+}
+.footer-bottom{
+    background-color: #e85d8f;
+    padding: 15px;
+    text-align: center;
+    font-size:16px;
+}
+
 @media (max-width:768px){
     .menu{
         display: block;
@@ -479,7 +562,7 @@ transition: 1.5s ease;
         top: 120px;
        background: white;
        border-radius: 15px;
-        width: 250px;
+        width: 100%;
         display: none;
         text-align: center;
     }
@@ -612,10 +695,18 @@ transition: 1.5s ease;
   }
 
   .gallery-item {
-    height: 250px;
+   height: 100px;
   }
   .card{
     min-width: calc(100%/2);
+  }
+  .footer-container{
+    flex-direction: column;
+    padding: 10px;
+    text-align: center;
+  }
+  .head{
+    text-align: center;
   }
 
 }
