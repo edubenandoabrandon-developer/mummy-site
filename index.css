@@ -186,6 +186,8 @@ transition: 1.5s ease;
     padding: 10px;
     border-radius: 5px;
     border: none;
+    background: var(--text);
+    color: white;
 }
 #book{
     text-align: center;
@@ -201,6 +203,11 @@ transition: 1.5s ease;
     gap: 50px;
    min-height: 70vh;
 }
+.about-info{
+      transition: 2s ease;
+    transform: translateY(80px);
+    opacity: 0;
+}
 .about-box{
     position: relative;
     margin-bottom: 20px;
@@ -211,6 +218,9 @@ transition: 1.5s ease;
     object-fit: cover;
     border-radius: 10px;
     box-shadow: 0 12px 15px rgba(0,0,0,0.3);
+     transition: 2s ease;
+    transform: translateX(-80px);
+    opacity: 0;
 }
 .span{
     position: absolute;
@@ -313,7 +323,7 @@ transition: 1.5s ease;
 #product{
     padding: 60px 30px;
     text-align: center;
-    background: #d8c1a0;
+    background: black;
 }
 #product h2{
     margin-bottom: 15px;
@@ -471,6 +481,8 @@ transition: 1.5s ease;
     align-items: center;
     gap: 20px;
     padding: 60px 30px;
+    background: black;
+    color: white;
 }
 .footer-logo{
     display: flex;
@@ -522,7 +534,7 @@ transition: 1.5s ease;
 .footer-link li a{
     font-size: 18px;
    text-decoration: none;
-   color: black;
+   color: white;
    transition: 0.5s;
 }
 .footer-link li a:hover{
@@ -561,16 +573,18 @@ transition: 1.5s ease;
         left: 0;
         top: 120px;
        background: white;
-       border-radius: 15px;
-        width: 100%;
+       border-radius: 5px;
+        width: 250px;
         display: none;
         text-align: center;
+        
     }
     .links li{
         padding: 10px;
     }
     .links.active{
         display: flex;
+        
     }
     .logo-text h2{
         font-size: 50px;
@@ -704,6 +718,12 @@ transition: 1.5s ease;
     flex-direction: column;
     padding: 10px;
     text-align: center;
+  }
+  .footer-icon{
+    margin-top: 10px;
+  }
+  .footer-icon i{
+    font-size: 15px;
   }
   .head{
     text-align: center;

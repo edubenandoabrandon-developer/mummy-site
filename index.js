@@ -17,11 +17,17 @@ const title =document.getElementById("text2")
 const text =document.getElementById("text3")
 const btns =document.getElementById("hero-btn")
 const texts =document.getElementById('text1')
+const images = document.getElementById("images")
+const info = document.querySelector(".about-info")
+
 window.addEventListener("load",()=>{
     title.classList.add("show")
     text.classList.add("show")
     btns.classList.add("show")
     texts.classList.add("show")
+    images.classList.add("show")
+    info.classList.add("show")
+   
   
 })
 window.addEventListener("load", () => {
